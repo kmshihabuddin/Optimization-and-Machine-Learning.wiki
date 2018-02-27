@@ -50,4 +50,16 @@ Prediction/Diagnosis| Actual Malignant Tumor| Actual Benign Tumor
 [Sensitivity](https://en.wikipedia.org/wiki/Sensitivity_(test)) (how accurately malignant tumor is detected), [Specificity](https://en.wikipedia.org/wiki/Specificity_(tests)) (how accurately benign tumor is detected), [Positive predictive value](https://en.wikipedia.org/wiki/Positive_predictive_value) (PPV), [Negative predictive value](https://en.wikipedia.org/wiki/Negative_predictive_value) (NPV) and overall accuracy is calculated. These 5 parameters are widely used in clinical diagnosis for quantitative measurement of algorithm performance.
 
 ### Results
-Sensitivity, Specificity, PPV, NPV
+Classification result is listed below for different regularization parameter (0 means no regularization).
+
+Regularization parameter| Sensitivity| Specificity| PPV | NPV | Accuracy
+------------ | -------------| -------------| -------------| -------------| -------------
+0 | 89.32%| 99.43%| 98.92% | 94.72% | 95.71%
+0.01 | 87.86%| 99.44%| 98.91% | 93.67% | 95.18%
+0.1 | 88.83%| 99.72%| 99.46% | 93.88% | 95.71%
+1 | 85.43%| 99.43%| 98.88% | 92.14% | 94.28%
+
+As it can be observed, increasing regularization increases prediction accuracy up to a certain limit (0.1). Heavily regularizing our loss function degrades performance of linear classifier model.
+
+
+
