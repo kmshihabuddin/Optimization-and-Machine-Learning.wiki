@@ -4,9 +4,28 @@
 In this implementation project, we work with a diagnostic cancer databases to evaluate performance of linear classifier in cancer diagnosis with and without regularization.
 
 ### Dataset
-[Breast Cancer Wisconsin Dataset](https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/) is used for this project. 
+[Breast Cancer Wisconsin Dataset](https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/) is used for this project. <br/>
+Number of total tumor cases : 569 <br/>
+Number of Benign tumor cases : 357 <br/>
+Number of Malignant tumor cases: 212 <br/>
+
+Each tumor case has 32 attributes, Patient ID, Diagnosis(Benign/Malignant) and 30 features extracted from digital cell nuclei images by  [fine needle aspiration](https://www.webmd.com/a-to-z-guides/fine-needle-aspiration#1) (FNA) of a breast mass. From each nuclei 10 features are computed <br/>
+
+1. Radius of cell nuclei
+2. Texture (SD of gray-scale values) 
+3. Perimeter
+4. Area
+5. Smoothness (variation of radius)
+6. Compactness (perimeter<sup>2</sup>/area -1.0)
+7. Concavity
+8. Number of concave points
+9. Symmetry
+10. Fractal dimension
+
+Mean, standard deviation and worst case value are computed for all measurements. Thus 30 features are computed from multiple measurements of 10 real valued features. For example, if radii of 100 cell nuclei are measured, 3 features are computed from this 100 measurements: mean radius, SD of radii and worst radius.
 
 ### Training
+This breast cancer diagnosis is binary classification problem. Output label y<sub>i</sub> for i-th sample is assumed +1 for malignant and -1 for benign.<br/>
 In linear regression, each output y<sub>i</sub>, i=1,2,... n (number of samples) , is linear combination of input features, **X**<sub>i</sub>,<br/>
 ![equation](https://image.ibb.co/c3hq2c/equation1.png) <br/>
 where, d is the number of features used (feature space dimension) , w is weight vector and b<sub>i</sub> is the bias term. <br/>
@@ -18,9 +37,17 @@ Least square formulation with L2 penalty is used for loss function.<br/>
 Weight vector, w is estimated using a closed form solution,<br/>
 ![equation](https://image.ibb.co/mwKRax/equation4.png) <br/>
 
-### Testing
-Output is predicted based one following equation,<br/>
+### Testing and Performance measure
+Output is predicted based one following equation, where +1 means tumor is predicated as malignat and -1 means tumor is predicted as Benign<br/>
 ![equation](https://image.ibb.co/bLXF2c/equation5.png) <br/>
+Performance of classification algorithm is denoted by True Positive (TP), False Positive (FP), True Negative (TN), False Negative (FN) as illustrated in the table, <br/>
+
+Prediction/Diagnosis| Actual Malignant Tumor| Actual Benign Tumor
+------------ | -------------| -------------
+**Malignant tumor predicted** | TP| FP
+**Benign tumor predicted** | FN| TN
+
+[Sensitivity](https://en.wikipedia.org/wiki/Sensitivity_(test)) (how accurately malignant tumor is detected), [Specificity](https://en.wikipedia.org/wiki/Specificity_(tests)) (how accurately benign tumor is detected), [Positive predictive value](https://en.wikipedia.org/wiki/Positive_predictive_value) (PPV), [Negative predictive value](https://en.wikipedia.org/wiki/Negative_predictive_value) (NPV) and overall accuracy is calculated. These 5 parameters are widely used in clinical diagnosis for quantitative measurement of algorithm performance.
 
 ### Results
 Sensitivity, Specificity, PPV, NPV
