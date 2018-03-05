@@ -1,4 +1,4 @@
-# Implementation Project, CSE 517
+# Application Project, CSE 517
 ## Milestone 1: Dataset & Linear Classifier
 
 In this implementation project, we work with a diagnostic cancer databases to evaluate performance of linear classifier in cancer diagnosis with and without regularization.
