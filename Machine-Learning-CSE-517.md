@@ -1,5 +1,10 @@
 # Application Project, CSE 517
-## Milestone 1: Dataset & Linear Classifier
+Quick links:
+* [Milestone 1: Dataset & Linear Classifier](#milestone_1)
+* [Milestone 2: Gaussian Process Classifier](#milestone_2)
+<br/>
+
+## <a name="milestone_1" >Milestone 1: Dataset & Linear Classifier </a>
 
 In this implementation project, we work with a diagnostic cancer databases to evaluate performance of linear classifier in cancer diagnosis with and without regularization.
 
@@ -66,7 +71,7 @@ As it can be observed, increasing regularization increases prediction accuracy u
 ***
 
 
-## Milestone 2: Gaussian Process
+## <a name="milestone_2"> Milestone 2: Gaussian Process </a>
 ### Motivation
 Breast cancer is still the most invasive cancer in woman despite continuous research and development in this area. The goal of this application project is to design an computerized diagnostic system based on digital features extracted from breast cancer mammograms which will eliminate the need of an expert radiologist for diagnosis.This is not only a cheaper alternative, but very useful in remote areas of underdeveloped countries where people cannot afford expert doctors or sometimes it's hard to find a radiologist in neighborhood.
 Gaussian process with different kernels are used for [Breast Cancer Wisconsin Dataset](https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/). For detailed description of dataset and features, please refer to Milestone1 Dataset section (#dataset_winsconsin).
