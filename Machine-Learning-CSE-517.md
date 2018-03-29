@@ -117,7 +117,13 @@ Kernel type|  Kernel Parameters |Sensitivity| Specificity| PPV | NPV | Accuracy
 RBF| l=4.6416, magnitude=1 |92.16%| 97.67%| 94.00% | 96.92% | 96.11%
 RQ | l=4.6416, alpha=10.0 |85.29%| 98.45%| 95.60% | 94.42% | 94.72%
 
+For same training and testing dataset, GPC with RBF kernel took longer time for training and testing compared to RQ kernel. Training and testing were done in Intel Core-i5 6400 2.7GHz CPU.
+
+Kernel type| Training Time(sec) |Testing Time(msec)
+------------ | -------------| -------------
+RBF|10.69 |8.0
+RQ |5.05|1.3
 <br/>
 
 ### Discussion
-GP is useful.
+Gaussian Process Classifier(GPC) is very useful for small datasets since data fitting and smoothing can be well tuned by adjusting kernel parameters. The main disadvantage is that it uses the while feature domain to make the prediction, So for large feature dimensions, it will not be efficient. GPC worked reasonably well for Breast cancer prediction for both RBF and RQ kernels. GPC with RBF kernel performance reply heavily on selection of appropriate length-scale parameter. For this study, single length-scale was used for all dimensions. Different length-scales for each dimension would be a better idea but optimizing these many length-scale parameters might not be computationally feasible. On the other hand, for Rational Quadratic kernel, for a choice of alpha<1, performance of GPC doesn't vary that much with kernel length-scale. This is due to the fact that, RQ kernel is summation of infinitely many RBF kernels with different length scales determined by length-scale and alpha. I see GPC as a promising technique for computerized diagnosis of breast cancer. I will try to apply GPC for ovarian cancer data too. Also, different length scales for different feature dimensions will be considered instead of single length-scale for all. 
