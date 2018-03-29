@@ -3,7 +3,7 @@
 
 In this implementation project, we work with a diagnostic cancer databases to evaluate performance of linear classifier in cancer diagnosis with and without regularization.
 
-### Dataset
+### <a name="dataset_winsconsin">Dataset</a>
 [Breast Cancer Wisconsin Dataset](https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/) is used for this project. <br/>
 Number of total tumor cases : 569 <br/>
 Number of Benign tumor cases : 357 <br/>
@@ -63,3 +63,18 @@ As it can be observed, increasing regularization increases prediction accuracy u
 
 
 
+***
+
+
+## Milestone 2: Gaussian Process
+### Motivation
+Breast cancer is still the most invasive cancer in woman despite continuous research and development in this area. The goal of this application project is to design an computerized diagnostic system based on digital features extracted from breast cancer mammograms which will eliminate the need of an expert radiologist for diagnosis.This is not only a cheaper alternative, but very useful in remote areas of underdeveloped countries where people cannot afford expert doctors or sometimes it's hard to find a radiologist in neighborhood.
+Gaussian process with different kernels are used for [Breast Cancer Wisconsin Dataset](https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/). For detailed description of dataset and features, please refer to [Milestone1 Dataset section](#dataset_winsconsin).
+
+### Kernels
+Two different kernels are used to evaluate and compare predictions for Gaussian process as follows:<br/>
+* Radial Basis Function (RBF) kernel
+* Rational Quadratic (RQ) kernel
+<br/>
+RBF kernel is a stationary kernel , which is parameterized by length-scale parameter, l. Definition of [RBF kernel](#dataset_winsconsin) is given below, where d(x,y) is squared euclidean distance of x and y.<br/> 
+![equation](https://image.ibb.co/e33f2c/equation2.png) <br/>
