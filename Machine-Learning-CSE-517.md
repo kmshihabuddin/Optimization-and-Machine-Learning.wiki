@@ -37,7 +37,7 @@ Least square formulation with L2 penalty is used for loss function.<br/>
 Weight vector, w is estimated using a closed form solution,<br/>
 ![equation](https://image.ibb.co/mwKRax/equation4.png) <br/>
 
-### Testing and Performance measure
+### <a name="testing_measures">Testing and Performance measure</a>
 Output is predicted based one following equation, where +1 means tumor is predicated as malignat and -1 means tumor is predicted as Benign<br/>
 ![equation](https://image.ibb.co/bLXF2c/equation5.png) <br/>
 Performance of classification algorithm is denoted by True Positive (TP), False Positive (FP), True Negative (TN), False Negative (FN) as illustrated in the table, <br/>
@@ -97,3 +97,27 @@ For RQ kernel, both length-scale, l and mixture parameter, alpha are optimized. 
 ![RQ_parameter](https://image.ibb.co/ijk9C7/RQ_param.png) <br/>
 
 From minimum point of the graph optimum length-scale, l<sub>opt</sub>=4.6416 and optimum alpha, alpha<sub>opt</sub>=10
+
+<br/>
+
+### Results
+While Negative Log Predictive Density is a good measure of prediction ability of a ML model, clinicians are more interested in separability of benign and malignant tumors rather than how certain the prediction is. So we measure Sensitivity,Specificity,PPV,NPV and Accuracy from predicted labels based on 10 fold cross validation. For detailed description about these performance measurement parameters, please refer to [Milestone 1 Performance evaluation section](#testing_measures).
+
+Initially we set arbitrary values for kernel parameters. Classification result is listed below for different kernels.
+
+Kernel type| Kernel Parameters |Sensitivity| Specificity| PPV | NPV | Accuracy
+------------ | -------------| -------------| -------------| -------------| -------------| -------------
+RBF|l=1.0, magnitude=10.0 |79.41%| 97.67%| 93.10% | 92.20% | 92.50%
+RQ |l=1.0, alpha=10.0 |83.33%| 98.06%| 94.44% | 93.71% | 93.89%
+
+After calculating optimal kernel parameters based on minimum NLPD, classification results from new set of Gaussian Process Classifier improve compared to initial parameter selection as stated above.
+
+Kernel type|  Kernel Parameters |Sensitivity| Specificity| PPV | NPV | Accuracy
+------------ | -------------| -------------| -------------| -------------| -------------| -------------
+RBF| l=4.6416, magnitude=1 |92.16%| 97.67%| 94.00% | 96.92% | 96.11%
+RQ | l=4.6416, alpha=10.0 |85.29%| 98.45%| 95.60% | 94.42% | 94.72%
+
+<br/>
+
+### Discussion
+GP is useful.
