@@ -75,8 +75,25 @@ Gaussian process with different kernels are used for [Breast Cancer Wisconsin Da
 Two different kernels are used to evaluate and compare predictions for Gaussian process as follows:   <br/>
 Radial Basis Function (RBF) kernel and Rational Quadratic (RQ) kernel
 <br/><br/>
-RBF kernel is a stationary kernel , which is parameterized by length-scale parameter, l. Definition of [RBF kernel](http://scikit-learn.org/stable/modules/gaussian_process.html#radial-basis-function-rbf-kernel) is given below, where d(x,y) is squared euclidean distance of x and y.<br/> 
+RBF kernel is a stationary kernel , which is parameterized by length-scale parameter, l. Definition of [RBF kernel](http://scikit-learn.org/stable/modules/gaussian_process.html#radial-basis-function-rbf-kernel) is given below, where d(x,y) is euclidean distance of x and y.<br/> 
 ![equation](https://image.ibb.co/jgjzUn/RBF_kernel_ef.png) <br/>
 [Rational Quadratic Kernel](http://scikit-learn.org/stable/modules/gaussian_process.html#rational-quadratic-kernel) is a mixture or infinite sum of RBF kernels with different length scale parameters. RQ kernel is parameterized by length-scale parameter, l and scale mixture parameter, alpha as defined below:<br>
 ![equation](https://image.ibb.co/gFOhh7/rq_kernel_def.png) <br/>
 
+
+### Kernel Parameter selection
+Approximately one-third data is used as validation set to compute optimum kernel parameters. Negative Log Likelihood Density (NLPD) is used as a performance measure for kernel evaluation. We aim to achieve minimum NLPD. Based on the prediction probabilities obtained from Gaussian Process Classifier, NLPD is calculated as, <br/>
+![equation](https://image.ibb.co/jR4QkS/equation_nlpd.jpg) <br/>
+5-fold cross validation is applied on validation data to compute NLPD for each choice of parameter set. Optimum parameters are selected based on minimum NLPD.
+
+##### RBF kernel:
+We need to optimize RBF kernel length-scale parameter,l. 10 different length-scale values (equidistant in log scale) ranging from 10<sup>-1</sup> to 10<sup>2</sup> are taken. 10 different RBF kernel magnitude values 10<sup>-2</sup> to 10<sup>4</sup> (equidistant in log scale) are taken to evaluate effect of RBF magnitude on kernel performance and to validate that kernel performance doesn't depend on magnitude. Surface plot of NLPD for combination of magnitudes are length-scales is as follows. Both X,Y axes are in log scale.<br/>
+![RBF_parameter](https://image.ibb.co/dMH0Kn/RBF_param.png) <br/>
+
+From minimum point of the graph, optimum length-scale parameter is found to be, l<sub>opt</sub>=4.6416
+
+##### RQ kernel:
+For RQ kernel, both length-scale, l and mixture parameter, alpha are optimized. 10 Alpha values (equidistant in log scale) ranging from 10<sup>-1</sup> to 10<sup>1</sup> and 10 different length-scale values (equidistant in log scale) ranging from 10<sup>-1</sup> to 10<sup>2</sup> are taken into consideration to select optimum parameters. Surface plot of NLPD for combination of alpha values and length-scales is given below. Both X,Y axes are in log scale. <br/>
+![RQ_parameter](https://image.ibb.co/ijk9C7/RQ_param.png) <br/>
+
+From minimum point of the graph optimum length-scale, l<sub>opt</sub>=4.6416 and optimum alpha, alpha<sub>opt</sub>=10
