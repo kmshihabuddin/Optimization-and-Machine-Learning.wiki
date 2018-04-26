@@ -169,7 +169,7 @@ From these 2D visualization, we can see malignant and benign groups are linearly
 In this section, we will compare the performance of linear model and Gaussian process (both RBF kernel and Rational Quadratic kernel) for original dataset and reduced dimension dataset. Performance measures are sensitivity, specificity, PPV, NPV, accuracy as [introduced earlier](#testing_measures) and execution time. Execution time is total training and testing time for 10-fold cross-validation. Note that, Training time always dominates, so we will get a comparison of training times for different methods using different datasets.
 
 <br/> dummy result for now <br/>
-![result_compare](https://preview.ibb.co/eHJvJc/dummy_result.png) <br/>
+![result_compare](https://preview.ibb.co/cJzUDc/results_table.jpg) <br/>
 
 ### Discussion
 linear and GP
