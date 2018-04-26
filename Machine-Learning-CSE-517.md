@@ -55,7 +55,7 @@ Prediction/Diagnosis| Actual Malignant Tumor| Actual Benign Tumor
 
 [Sensitivity](https://en.wikipedia.org/wiki/Sensitivity_(test)) (how accurately malignant tumor is detected), [Specificity](https://en.wikipedia.org/wiki/Specificity_(tests)) (how accurately benign tumor is detected), [Positive predictive value](https://en.wikipedia.org/wiki/Positive_predictive_value) (PPV), [Negative predictive value](https://en.wikipedia.org/wiki/Negative_predictive_value) (NPV) and overall accuracy is calculated. These 5 parameters are widely used in clinical diagnosis for quantitative measurement of algorithm performance.
 
-### Results
+### <a name="linear_result">Results</a>
 Classification result is listed below for different regularization parameter (0 means no regularization).
 
 Regularization parameter| Sensitivity| Specificity| PPV | NPV | Accuracy
@@ -152,4 +152,25 @@ where, <b>V</b><sup>T</sup>=[<b>c<sub>1</sub></b> <b>c<sub>2</sub></b> ..... <b>
 #### Data projection to lower dimensions
 If feature dimension is n, we can reduce the dimension to d (d<n) by projecting the data onto a hyperplane defined by first d principal components. We can threshold, t for how much variance we want to preserve (e.g. 99%) and then select first d principal components which cumulatively accounts for at least t% variance. We define a matrix <b>W</b><sub>d</sub> containing first d columns of <b>V</b><sup>T</sup>. Dot product of original dataset,X and this transformation matrix, <b>W</b><sub>d</sub> gives us reduced dataset.<br/>
 ![reduced_data](https://image.ibb.co/mS7xyc/equation2.png) <br/>
+
+
+### Data Visualization
+
+After performing PCA on our dataset, we have get variances along n (=30) principal components. Variances along first 5 components are, <br/>
+98.2%    1.62%    0.15%    0.012%    0.008% <br/>
+We set a threshold, t=99% i.e. we preserve 99% variance of the data. For our dataset only first 2 principal components account for more than 99% data variance. So, we get d=2. Projecting our data to hyperplane defined by these 2 components we get reduced dataset <b>X</b><sub>d</sub> visualized in the 2D plot below.
+
+![visualize_data](https://image.ibb.co/b7sNyc/visualize.png) <br/>
+
+From these 2D visualization, we can see malignant and benign groups are linearly separable except a tiny overlapping area. These explains why [linear model performance](#linear_result) is so good. Most of the people in this class didn't get good accuracy using linear model, I was little surprised. I was wondering why linear model worked for my data and visualization through PCA analysis gave me deeper insight into this issue.
+
+
+### Performance comparison
+In this section, we will compare the performance of linear model and Gaussian process (both RBF kernel and Rational Quadratic kernel) for original dataset and reduced dimension dataset. Performance measures are sensitivity, specificity, PPV, NPV, accuracy as [introduced earlier](#testing_measures) and execution time. Execution time is total training and testing time for 10-fold cross-validation. Note that, Training time always dominates, so we will get a comparison of training times for different methods using different datasets.
+
+<br/> dummy result for now <br/>
+![result_compare](https://preview.ibb.co/eHJvJc/dummy_result.png) <br/>
+
+### Discussion
+linear and GP
 
