@@ -2,6 +2,7 @@
 Quick links:
 * [Milestone 1: Dataset & Linear Classifier](#milestone_1)
 * [Milestone 2: Gaussian Process Classifier](#milestone_2)
+* [Milestone 3: Dimensionality Reduction](#milestone_3)
 <br/>
 
 ## <a name="milestone_1" >Milestone 1: Dataset & Linear Classifier </a>
@@ -132,3 +133,19 @@ RQ |5.05|1.3
 
 ### Discussion
 Gaussian Process Classifier(GPC) is very useful for small datasets since data fitting and smoothing can be well tuned by adjusting kernel parameters. The main disadvantage is that it uses the while feature domain to make the prediction, So for large feature dimensions, it will not be efficient. GPC worked reasonably well for Breast cancer prediction for both RBF and RQ kernels. GPC with RBF kernel performance reply heavily on selection of appropriate length-scale parameter. For this study, single length-scale was used for all dimensions. Different length-scales for each dimension would be a better idea but optimizing these many length-scale parameters might not be computationally feasible. On the other hand, for Rational Quadratic kernel, for a choice of alpha<1, performance of GPC doesn't vary that much with kernel length-scale. This is due to the fact that, RQ kernel is summation of infinitely many RBF kernels with different length scales determined by length-scale and alpha. I see GPC as a promising technique for computerized diagnosis of breast cancer. I will try to apply GPC for ovarian cancer data too. Also, different length scales for different feature dimensions will be considered instead of single length-scale for all. 
+
+
+
+
+
+## <a name="milestone_3" >Milestone 3: Dimensionality Reduction</a>
+Machine learning algorithms usually involves thousands of features. Even in clinical applications which I focused in this project, researchers tend to focus on increasing number of features adding different temporal and spatial features from same data. Often most of the features are highly correlated with each other and it's possible to reduce the number of feature. Reducing the feature dimension not only helps faster training; it also helps to visualize the data. Also note that adding redundant, highly correlated features doesn't add value to the predictive power of your learning model. <br/>
+In this project, we will use [Breast Cancer Wisconsin Dataset](https://archive.ics.uci.edu/ml/machine-learning-databases/breast-cancer-wisconsin/). For description of dataset and features and motivation for this project, please refer to Milestone1: Dataset section (#dataset_winsconsin) and Milestone2: Motivation section (#milestone_2). We will apply Principal Component Analysis (PCA) to reduce the dimensionality of our dataset, visualize the data and then compare performance of linear and Gaussian Process classifier for original dataset vs reduced dataset.
+
+### Principal Component Analysis (PCA)
+PCA is one of the most popular dimensionality reduction algorithm. PCA identifies the hyperplane closest to the data and projects data onto it. The closest hyperplane is that one which accounts for the largest amount for variance in data. In PCA analysis, different hyperplanes are ranked by error between the original dataset and projection onto that hyperplane. The less projection error means that hyperplane preserved more variance of the data when projected onto it.<br/>
+PCA analysis is usually done by Singular value decomposition (SVD) technique, which decompose the training set, <b>X</b> into three matrices,<br/>
+X=USVT <br/>
+where, <b>V</b><sup>T</sup>=[<b>c<sub>1</sub></b> <b>c<sub>2</sub></b> ..... <b>c<sub>n</sub></b>] contains principal components.
+
+
