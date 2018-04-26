@@ -87,7 +87,7 @@ RBF kernel is a stationary kernel , which is parameterized by length-scale param
 ![equation](https://image.ibb.co/gFOhh7/rq_kernel_def.png) <br/>
 
 
-### Kernel Parameter selection
+### <a name="GP_kernel_param"> Kernel Parameter selection </a>
 Approximately one-third data is used as validation set to compute optimum kernel parameters. Negative Log Likelihood Density (NLPD) is used as a performance measure for kernel evaluation. We aim to achieve minimum NLPD. Based on the prediction probabilities obtained from Gaussian Process Classifier, NLPD is calculated as, <br/>
 ![equation](https://image.ibb.co/jR4QkS/equation_nlpd.jpg) <br/>
 5-fold cross validation is applied on validation data to compute NLPD for each choice of parameter set. Optimum parameters are selected based on minimum NLPD.
@@ -132,7 +132,7 @@ RQ |5.05|1.3
 <br/>
 
 ### Discussion
-Gaussian Process Classifier(GPC) is very useful for small datasets since data fitting and smoothing can be well tuned by adjusting kernel parameters. The main disadvantage is that it uses the while feature domain to make the prediction, So for large feature dimensions, it will not be efficient. GPC worked reasonably well for Breast cancer prediction for both RBF and RQ kernels. GPC with RBF kernel performance reply heavily on selection of appropriate length-scale parameter. For this study, single length-scale was used for all dimensions. Different length-scales for each dimension would be a better idea but optimizing these many length-scale parameters might not be computationally feasible. On the other hand, for Rational Quadratic kernel, for a choice of alpha<1, performance of GPC doesn't vary that much with kernel length-scale. This is due to the fact that, RQ kernel is summation of infinitely many RBF kernels with different length scales determined by length-scale and alpha. I see GPC as a promising technique for computerized diagnosis of breast cancer. I will try to apply GPC for ovarian cancer data too. Also, different length scales for different feature dimensions will be considered instead of single length-scale for all. 
+Gaussian Process Classifier(GPC) is very useful for small datasets since data fitting and smoothing can be well tuned by adjusting kernel parameters. The main disadvantage is that it uses the while feature domain to make the prediction, So for large feature dimensions, it will not be efficient. GPC worked reasonably well for Breast cancer prediction for both RBF and RQ kernels. GPC with RBF kernel performance reply heavily on selection of appropriate length-scale parameter. For this study, single length-scale was used for all dimensions. Different length-scales for each dimension would be a better idea but optimizing these many length-scale parameters might not be computationally feasible. On the other hand, for Rational Quadratic kernel, for a choice of alpha<1, performance of GPC doesn't vary that much with kernel length-scale. This is due to the fact that, RQ kernel is summation of infinitely many RBF kernels with different length scales determined by length-scale and alpha. I see GPC as a promising technique for computerized diagnosis of breast cancer. I will try to apply GPC for ovarian cancer data too. Also, different length scales for different feature dimensions will be considered instead of single length-scale for all. <br/> <br/>
 
 
 ***
@@ -166,9 +166,9 @@ From these 2D visualization, we can see malignant and benign groups are linearly
 
 
 ### Performance comparison
-In this section, we will compare the performance of linear model and Gaussian process (both RBF kernel and Rational Quadratic kernel) for original dataset and reduced dimension dataset. Performance measures are sensitivity, specificity, PPV, NPV, accuracy as [introduced earlier](#testing_measures) and execution time. Execution time is total training and testing time for 10-fold cross-validation. Note that, Training time always dominates, so we will get a comparison of training times for different methods using different datasets.
+In this section, we will compare the performance of linear model and Gaussian process (both RBF kernel and Rational Quadratic kernel) for original dataset and reduced dimension dataset. Performance measures are sensitivity, specificity, PPV, NPV, accuracy as [introduced earlier](#testing_measures) and execution time. Execution time is total training and testing time for 10-fold cross-validation. Note that, Training time always dominates, so we will get a comparison of training times for different methods using different datasets.<br/>
 
-<br/> dummy result for now <br/>
+Model parameters e.g. regularization parameter and kernel parameters are imported from previous projects as determined by [trial and error](#linear_result)  or [cross-validation](#GP_kernel_param). <br/>
 ![result_compare](https://preview.ibb.co/cJzUDc/results_table.jpg) <br/>
 
 ### Discussion
