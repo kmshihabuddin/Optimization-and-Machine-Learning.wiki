@@ -3,6 +3,7 @@ Quick links:
 * [Milestone 1: Dataset & Linear Classifier](#milestone_1)
 * [Milestone 2: Gaussian Process Classifier](#milestone_2)
 * [Milestone 3: Dimensionality Reduction](#milestone_3)
+* [Milestone 4: Final Comparison](#milestone_4)
 <br/>
 
 ## <a name="milestone_1" >Milestone 1: Dataset & Linear Classifier </a>
@@ -174,3 +175,6 @@ Model parameters e.g. regularization parameter and kernel parameters are importe
 ### Discussion
 From comparison table, it's evident that training time is less for reduced dataset compared to original dataset. Execution time comparison might not fair judgement since our dataset size is small (although for clinicians, more than 500 samples means a large dataset); training doesn't take much time anyway. Still we can see significant reduction in execution time while using reduced dataset. Accuracy of our classification decreases when we use reduced dataset. This is expected since we are throwing away some information (preserving 99% variance and throwing away 1%). There is always a trade-off between training time and accuracy estimate. For our application, since the dataset is small and feature dimension is not large, we will go for the method which gives us the best performance. But for very large feature dimension e.g. ultrasound image of size 480X640 (I am going to work on classification based on Ultrasound images), dimensionality reduction will be very helpful to visualize the data and make training feasible.
 
+
+## <a name="milestone_4"> Milestone 4: Final Comparison </a>
+Statistical test is done for 10 reruns of 10 fold cross-validation.
