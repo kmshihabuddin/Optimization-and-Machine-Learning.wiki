@@ -190,17 +190,34 @@ Paired  t-Test is also known as dependent sample t-Test which determines whether
 To test null hypothesis, H<sub>0</sub> we calculate test statistics,t<br/>
 ![t_stat](https://image.ibb.co/iuGPr7/t_equ.jpg) <br/>
 
-We choose critical values for t for a significance level ![alpha=0.05](https://image.ibb.co/dg7ayn/akpha.jpg) 
+We choose critical values for t for a significance level ![alpha=0.05](https://image.ibb.co/cmR2dn/alpha.jpg) . So we reject our null hypothesis H<sub>0</sub> with 95% confidence interval when test statistics, t falls into the critical regions (as illustrated in figure 4.1) and our p-value falls below 0.05, i.e.<br/> 
+![t_stat](https://image.ibb.co/fzyOJn/t_alpha.jpg) <br/>
 
+![image](https://image.ibb.co/g3u2B7/twi_tailed.png) <br/>
+<p align="center">Table 4.1: critical regions in two tailed test</p>
 
+If p-value is less than 0.05, we determine classifier A and B performances are not similar. But tow tailed test p-values doesn't reveal which classifier gives better accuracy. If test statistics t is negative, then mean accuracy of classifier A is lower than that of B, which makes B a better classifier. If t is positive, A will be a better classifier. 
 
+### Results
+
+Statistical Test is performed for every pair of methods out of 6 methods studied so far: <br/>
+* Linear Classification without Dimensionality Reduction (DR)
+* Linear Classification with Dimensionality Reduction (DR)
+* Gaussian process, RBF kernel without Dimensionality Reduction (DR)
+* Gaussian process, RBF kernel with Dimensionality Reduction (DR)
+* Gaussian process, Rational Quadratic kernel without Dimensionality Reduction (DR)
+* Gaussian process, Rational Quadratic kernel with Dimensionality Reduction (DR)
+
+Both t-statistics and p-values are listed in the table below. Values are makred bold where first method (row) gives statistically better accuracy than second method(column).<br/>
 
 <a></a> | Linear <br/> without DR| Linear <br/> with DR| GP RBF <br/> without DR| GP RBF <br/> with DR| GP RQ <br/> without DR| GP RQ <br/> with DR
 ------------ | -------------| -------------| -------------| -------------| -------------| -------------
-<b>Linear <br/>  without DR</b> | N/A | t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001> 
-<b> Linear <br/> with DR </b>| t=0.001 <br/> p=0.001| N/A | t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001
-<b> GP RBF <br/> without DR </b>| t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001| N/A| t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001
-<b> GP RBF <br/> with DR </b>| t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001|t=0.001 <br/> p=0.001 | N/A | t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001
-<b> GP RQ <br/> without DR </b>| t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001 | t=0.001 <br/> p=0.001|N/A| t=0.001 <br/> p=0.001
-<b> GP RQ <br/> with DR </b>| t=0.001 <br/> p=0.001 | t=0.001 <br/> p=0.001| t=0.001 <br/> p=0.001 | t=0.001 <br/> p=0.001 | t=0.001 <br/> p=0.001| N/A
+<b>Linear <br/>  without DR</b> | N/A | t=-2.776 <br/> p=0.007|<b> t=6.478 <br/> p<0.001 </b>| t<0.001 <br/> p=1.000| t=-3.578 <br/> p=0.001| t=-2.918 <br/> p=0.004 
+<b> Linear <br/> with DR </b>|<b> t=2.776 <br/> p=0.007</b>| N/A |<b> t=7.925 <br/> p<0.001</b>| <b>t=4.521 <br/> p<0.001</b>| t=-0.252 <br/> p=0.797| t=0.540 <br/> p=0.590
+<b> GP RBF <br/> without DR </b>| t=-6.487 <br/> p<0.001| t=-7.925<br/> p<0.001| N/A| t=-5.271 <br/> p<0.001| t=-11.23 <br/> p<0.001| t=-8.360 <br/> p<0.001
+<b> GP RBF <br/> with DR </b>| t<0.001 <br/> p=1.000| t=-4.521 <br/> p<0.001|<b>t=5.271 <br/> p<0.001 </b> | N/A | t=-3.017 <br/> p=0.003| t=-4.963 <br/> p<0.001
+<b> GP RQ <br/> without DR </b>| <b>t=3.578 <br/> p=0.001</b>| t=0.258<br/> p=0.797| <b> t=11.23 <br/> p<0.001 </b> | <b>t=3.017 <br/> p=0.003</b>|N/A| t=0.466 <br/> p=0.642
+<b> GP RQ <br/> with DR </b>| <b>t=2.918 <br/> p=0.004 </b>| t=-0.540 <br/> p=0.590| <b>t=8.360 <br/> p<0.001 </b>| <b>t=4.963 <br/> p<0.001 </b>| t=-0.466 <br/> p=0.642| N/A
 <p align="center">Table 4.1: t-values and P-values from two tailed test</p>
+
+### Discussion
