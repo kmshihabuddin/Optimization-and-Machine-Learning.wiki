@@ -181,7 +181,16 @@ From comparison table, it's evident that training time is less for reduced datas
 
 
 ## <a name="milestone_4"> Milestone 4: Final Comparison </a>
-Statistical test is done for 10 reruns of 10 fold cross-validation.
+Quantitative evaluation of performance of different machine learning methods is a challenging task. Different approaches are used by data scientists and engineers including Analysis of Variance (ANOVA), WILCOXON SIGNED-RANKS TEST, paired and unpaired T-test. In this section, we compared all methods from previous milestones using two tailed paired T-test. Accuracy calculated for all methods for 10 re-runs of 10-fold cross validation. Training and Testing split were random and this way we got 10*10=100 samples for each method.  We chose paired T-test since  our samples are not independent and sample size is much larger than 30.
+
+
+### Paired t-Test
+Paired  t-Test is also known as dependent sample t-Test which determines whether mean difference between two sets of observations are zero. It's null hypothesis is that two sets of observations are similar i.e. there is no significance difference. For comparing two machine learning classifiers, this implies two classifier performance is similar. Formally for two classifiers A and B, null hypothesis,<br/>
+![null_hypothesis](https://image.ibb.co/iQer4S/null_hypo.jpg) <br/>
+To test null hypothesis, H<sub>0</sub> we calculate test statistics,t<br/>
+![t_stat](https://image.ibb.co/iuGPr7/t_equ.jpg) <br/>
+
+We choose critical values for t for a significance level ![alpha=0.05](https://image.ibb.co/dg7ayn/akpha.jpg) 
 
 
 
