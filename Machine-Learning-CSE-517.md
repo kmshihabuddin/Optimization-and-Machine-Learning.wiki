@@ -205,8 +205,8 @@ Statistical Test is performed for every pair of methods out of 6 methods studied
 * Linear Classification with Dimensionality Reduction (DR)
 * Gaussian process, RBF kernel without Dimensionality Reduction (DR)
 * Gaussian process, RBF kernel with Dimensionality Reduction (DR)
-* Gaussian process, Rational Quadratic kernel without Dimensionality Reduction (DR)
-* Gaussian process, Rational Quadratic kernel with Dimensionality Reduction (DR)
+* Gaussian process, Rational Quadratic (RQ) kernel without Dimensionality Reduction (DR)
+* Gaussian process, Rational Quadratic (RQ) kernel with Dimensionality Reduction (DR)
 
 Both t-statistics and p-values are listed in the table below. Values are makred bold where first method (row) gives statistically better accuracy than second method(column).<br/>
 
@@ -221,3 +221,4 @@ Both t-statistics and p-values are listed in the table below. Values are makred 
 <p align="center">Table 4.1: t-values and P-values from two tailed test</p>
 
 ### Discussion
+Form the table we can see that Gaussian process with RQ kernel (with/without DR) and linear classifier with DR performs better than Gaussian process with RBF kernel and linear classifier without DR. There are no statistically significant difference in performance of the better 3. But we can definitely see that, GP with RQ kernel performs better than GP with RBF kernel which is expected because RQ kernel is basically combination of infinitely many RBF kernels of different length scales. Using dimensionality reduction didn't make any difference in classification performance for Gaussian process while  linear classifier performs better for reduced dataset. It might be counter-intuitive since we are losing information when we reduce dimensionality of our data to speed up training; but reduced dataset is more cleaner (noise free) and doesn't misguide the classifier training model which might be a possible explanation for higher accuracy of linear classifier with DR. 
