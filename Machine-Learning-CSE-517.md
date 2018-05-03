@@ -194,7 +194,7 @@ We choose critical values for t for a significance level ![alpha=0.05](https://i
 ![t_stat](https://image.ibb.co/fxzK8n/t_alpha.jpg) <br/>
 
 ![image](https://image.ibb.co/g3u2B7/twi_tailed.png) <br/>
-<p align="center">Table 4.1: critical regions in two tailed test</p>
+<p align="center">Figure 4.1: critical regions in two tailed test</p>
 
 If p-value is less than 0.05, we determine classifier A and B performances are not similar. But tow tailed test p-values doesn't reveal which classifier gives better accuracy. If test statistics t is negative, then mean accuracy of classifier A is lower than that of B, which makes B a better classifier. If t is positive, A will be a better classifier. 
 
