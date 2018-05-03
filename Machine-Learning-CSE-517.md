@@ -191,4 +191,15 @@ Statistical test is done for 10 reruns of 10 fold cross-validation.
 <b> GP RBF <br/> with DR </b>| 89.32%| 99.43%| 98.92% | N/A | <a></a>| <a></a>
 </b> GP RQ <br/> without DR </b>| 89.32%| 99.43%| 98.92% | 94.72% |N/A| <a></a>
 </b> GP RQ <br/> with DR </b>| 94.72% | 95.71%| 94.72%  | 94.72% | 95.71%| N/A
-<p align="center">Table 4.1: P-values</p>
+<p align="center">Table 4.1: P-values from two tailed test</p>
+
+
+<a></a> | Linear <br/> without DR| Linear <br/> with DR| GP RBF <br/> without DR| GP RBF <br/> with DR| GP RQ <br/> without DR| GP RQ <br/> with DR
+------------ | -------------| -------------| -------------| -------------| -------------| -------------
+<b>Linear <br/>  without DR</b> | N/A| <a></a>| <a></a>| <a></a>| <a></a>| <a></a> 
+<b> Linear <br/> with DR </b>| 89.32%| N/A | <a></a>| <a></a>| <a></a>| <a></a> 
+<b> GP RBF <br/> without DR </b>| 89.32%| 99.43%| N/A| <a></a>| <a></a>| <a></a>
+<b> GP RBF <br/> with DR </b>| 89.32%| 99.43%| 98.92% | N/A | <a></a>| <a></a>
+</b> GP RQ <br/> without DR </b>| 89.32%| 99.43%| 98.92% | 94.72% |N/A| <a></a>
+</b> GP RQ <br/> with DR </b>| 94.72% | 95.71%| 94.72%  | 94.72% | 95.71%| N/A
+<p align="center">Table 4.2: P-values from one tailed test</p>
