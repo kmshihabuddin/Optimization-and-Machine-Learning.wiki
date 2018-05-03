@@ -186,12 +186,12 @@ Quantitative evaluation of performance of different machine learning methods is 
 
 ### Paired t-Test
 Paired  t-Test is also known as dependent sample t-Test which determines whether mean difference between two sets of observations are zero. It's null hypothesis is that two sets of observations are similar i.e. there is no significance difference. For comparing two machine learning classifiers, this implies two classifier performance is similar. Formally for two classifiers A and B, null hypothesis,<br/>
-![null_hypothesis](https://image.ibb.co/iQer4S/null_hypo.jpg) <br/>
+![null_hypothesis](https://image.ibb.co/eMiwon/null_hypo.jpg) <br/>
 To test null hypothesis, H<sub>0</sub> we calculate test statistics,t<br/>
-![t_stat](https://image.ibb.co/iuGPr7/t_equ.jpg) <br/>
+![t_equ](https://image.ibb.co/cpFRon/t_equ.jpg) <br/>
 
 We choose critical values for t for a significance level ![alpha=0.05](https://image.ibb.co/cmR2dn/alpha.jpg) . So we reject our null hypothesis H<sub>0</sub> with 95% confidence interval when test statistics, t falls into the critical regions (as illustrated in figure 4.1) and our p-value falls below 0.05, i.e.<br/> 
-![t_stat](https://image.ibb.co/fzyOJn/t_alpha.jpg) <br/>
+![t_stat](https://image.ibb.co/fxzK8n/t_alpha.jpg) <br/>
 
 ![image](https://image.ibb.co/g3u2B7/twi_tailed.png) <br/>
 <p align="center">Table 4.1: critical regions in two tailed test</p>
@@ -221,5 +221,5 @@ Both t-statistics and p-values are listed in the table below. Values are makred 
 <p align="center">Table 4.1: t-values and P-values from two tailed test</p>
 
 ### Discussion
-Form the table we can see that Gaussian process with RQ kernel (with/without DR) and linear classifier with DR performs better than Gaussian process with RBF kernel and linear classifier without DR. There are no statistically significant difference in performance of these better 3 methods. But we can definitely see that, GP with RQ kernel performs better than GP with RBF kernel which is expected because RQ kernel is basically combination of infinitely many RBF kernels of different length scales. Using dimensionality reduction didn't make any difference in classification performance for Gaussian process while  linear classifier performs better for reduced dataset. It might be counter-intuitive since we are losing information when we reduce dimensionality of our data to speed up training; but reduced dataset is more cleaner (noise free) and doesn't misguide the classifier training model which might be a possible explanation for higher accuracy of linear classifier with DR. <br/>
+Form the table 4.1, we can see that Gaussian process with RQ kernel (with/without DR) and linear classifier with DR performs better than Gaussian process with RBF kernel and linear classifier without DR. There are no statistically significant difference in performance of these better 3 methods. But we can definitely see that, GP with RQ kernel performs better than GP with RBF kernel which is expected because RQ kernel is basically combination of infinitely many RBF kernels of different length scales. Using dimensionality reduction didn't make any difference in classification performance for Gaussian process while  linear classifier performs better for reduced dataset. It might be counter-intuitive since we are losing information when we reduce dimensionality of our data to speed up training; but reduced dataset is more cleaner (noise free) and doesn't misguide the classifier training model which might be a possible explanation for higher accuracy of linear classifier with DR. <br/>
 In summary, we couldn't find a single method which statistically performs  better than all other methods; but we got more insight into the performance of our classifiers and we got the worst classifier GP with RBF kernel without DR, which performed worse than every other method. We found that Gaussian process with RQ kernel and linear classifier with DR is better than other classifiers. So, dimensionality reduction not only helps to speed up the training; it might lead to better accuracy.
